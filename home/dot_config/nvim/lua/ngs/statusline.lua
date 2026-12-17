@@ -237,14 +237,14 @@ local file = {
 }
 
 local git = function()
-  local ok, _ = pcall(require, "gitsigns")
-
   return {
-    condition = function() return ok and conds.is_git_repo() end,
+    condition = function() return vim.b.gitsigns_status_dict ~= nil end,
     init = function(self) self.status = vim.b.gitsigns_status_dict end,
     {
       provider = function(self)
-        return string.format(" %s ", self.status.head)
+        local head = self.status.head
+        if head == nil or head == "" then return end
+        return string.format(" %s ", head)
       end,
       hl = { fg = colors.vcs_branch, bg = colors.bg },
     },
