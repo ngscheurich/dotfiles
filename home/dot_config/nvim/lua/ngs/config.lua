@@ -41,7 +41,7 @@ end
 ---Hook to run when packages change (`see :h vim.pack-events`)
 ---@param plugin_name string
 ---@param kinds table
----@param callback function
+---@param callback fun(data: table) Receives the event data
 ---@param desc string
 Config.on_packchanged = function(plugin_name, kinds, callback, desc)
   local cb_wrapper = function(ev)
@@ -50,7 +50,7 @@ Config.on_packchanged = function(plugin_name, kinds, callback, desc)
       return
     end
     if not ev.data.active then vim.cmd.packadd(plugin_name) end
-    callback()
+    callback(ev.data)
   end
   Config.autocmd("PackChanged", "*", cb_wrapper, desc)
 end

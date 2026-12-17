@@ -4,7 +4,7 @@ Config.now_if_args(function()
   Config.on_packchanged(
     "nvim-treesitter",
     { "update" },
-    vim.cmd.TSUpdate,
+    function() vim.cmd.TSUpdate() end,
     "Update Tree-sitter"
   )
 
