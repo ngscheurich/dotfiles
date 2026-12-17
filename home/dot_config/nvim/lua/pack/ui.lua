@@ -101,6 +101,7 @@ later(function()
     { "<Leader>p", group = "Pick" },
     { "<Leader>s", group = "Sessions" },
     { "<Leader>t", group = "Toggle" },
+    { "gs", group = "Surround", mode = { "n", "x" } },
   })
 end)
 

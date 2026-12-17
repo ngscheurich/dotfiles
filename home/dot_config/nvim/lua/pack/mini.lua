@@ -9,7 +9,17 @@ later(function()
   -- TODO: Remap to e.g. `<M-S-h>`?
   -- require("mini.move").setup()
   require("mini.splitjoin").setup()
-  require("mini.surround").setup()
+  -- Use a `gs` prefix since `s` belongs to Flash
+  require("mini.surround").setup({
+    mappings = {
+      add = "gsa",
+      delete = "gsd",
+      find = "gsf",
+      find_left = "gsF",
+      highlight = "gsh",
+      replace = "gsr",
+    },
+  })
   require("mini.trailspace").setup()
 
   -- Highlight text patterns
