@@ -10,7 +10,7 @@ nmap("<Up>", "<C-w>k")
 nmap("<Right>", "<C-w>l")
 
 nmap("<Esc>", "<Cmd>nohlsearch<CR>")
-vim.keymap.set("t", "<Esc>", "<C-\\><C-n>")
+vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>")
 
 nmap_leader("tn", function() toggle("number") end, "Line numbers")
 nmap_leader("tw", function() toggle("list") end, "Whitespace")
