@@ -33,6 +33,7 @@ Config.now_if_args(function()
     "scss",
     "sql",
     "svelte",
+    "tsx",
     "typescript",
     "vimdoc",
     "xml",
