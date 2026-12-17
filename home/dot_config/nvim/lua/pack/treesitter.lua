@@ -60,7 +60,8 @@ Config.now_if_args(function()
     end
   end
 
-  local ts_start = function(ev) vim.treesitter.start(ev.buf) end
+  -- A parser may be missing, e.g. while it's still being installed
+  local ts_start = function(ev) pcall(vim.treesitter.start, ev.buf) end
 
   Config.autocmd("FileType", filetypes, ts_start, "Start tree-sitter")
 end)
