@@ -1,5 +1,6 @@
 local add = vim.pack.add
-local later, now_if_args = Config.later, Config.now_if_args
+local later, on_event, on_filetype =
+  Config.later, Config.on_event, Config.on_filetype
 
 -- ┎──────────────────────────────────────────────────┬────────────────────────┐
 -- ┃  hotreload.nvim                                 │  tools                │
@@ -23,15 +24,19 @@ later(function() add({ "https://github.com/nvzone/minty" }) end)
 -- ┠──────────────────────────────────────────────────┴────────────────────────┤
 -- ┃  Query relational databases with dadbod.vim                              │
 -- ┖───────────────────────────────────────────────────────────────────────────┘
-now_if_args(function()
+local load_dadbod = function()
+  -- Read while the plugin loads, so it must be set first
+  vim.g.db_ui_use_nerd_fonts = 1
+
   add({
     "https://github.com/kristijanhusak/vim-dadbod-ui",
     "https://github.com/kristijanhusak/vim-dadbod-completion",
     "https://github.com/tpope/vim-dadbod",
   })
+end
 
-  vim.g.db_ui_use_nerd_fonts = 1
-end)
+on_filetype("sql,mysql,plsql", load_dadbod)
+on_event("CmdUndefined~DB,DBUI*", load_dadbod)
 
 -- ┎──────────────────────────────────────────────────┬────────────────────────┐
 -- ┃  Volt                                           │  tools                │
