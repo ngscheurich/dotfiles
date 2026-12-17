@@ -32,7 +32,7 @@ vim.opt.smartindent = true
 vim.opt.tabstop = 2
 
 -- Search ----------------------------------------------------------------------
-if vim.fn.executable("rg") == 1 then vim.opt.grepprg = "rg" end
+if vim.fn.executable("rg") == 1 then vim.opt.grepprg = "rg --vimgrep" end
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
 
