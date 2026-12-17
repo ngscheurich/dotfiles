@@ -65,6 +65,8 @@ Config.later(function()
     sources = {
       default = { "lsp", "path", "snippets", "buffer" },
       per_filetype = {
+        mysql = { "dadbod", "snippets", "buffer" },
+        plsql = { "dadbod", "snippets", "buffer" },
         sql = { "dadbod", "snippets", "buffer" },
       },
       providers = {
