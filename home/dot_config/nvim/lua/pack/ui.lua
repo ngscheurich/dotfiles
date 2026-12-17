@@ -26,13 +26,13 @@ end)
 -- ┠──────────────────────────────────────────────────┴────────────────────────┤
 -- ┃  A bufferline to display tabs                                            │
 -- ┖───────────────────────────────────────────────────────────────────────────┘
--- FIXME: Close bufferline when tab count is reduced to 1
 on_event("TabEnter,TabNew,TabNewEntered", function()
   add({ "https://github.com/akinsho/bufferline.nvim" })
 
   require("bufferline").setup({
     options = {
       mode = "tabs",
+      always_show_bufferline = false,
       indicator = { icon = "┃" },
     },
   })
