@@ -18,7 +18,7 @@ nmap_leader("tc", function() toggle("cursorline") end, "Cursorline")
 
 nmap_leader("td", function()
   local virtual_lines = not vim.diagnostic.config().virtual_lines
-  vim.diagnostic.config({ virtal_lines = virtual_lines })
+  vim.diagnostic.config({ virtual_lines = virtual_lines })
 end, "Diagnostic virtual lines")
 
 nmap_leader("dd", vim.diagnostic.open_float, "Cursor")

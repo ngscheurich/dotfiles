@@ -49,10 +49,10 @@ later(function()
   require("dropbar").setup({ bar = { enable = false } })
 
   nmap_leader("tb", function()
-    if vim.opt.winbar == "" then
-      vim.opt.winbar = "%{%v:lua.dropbar()%}"
+    if vim.o.winbar == "" then
+      vim.o.winbar = "%{%v:lua.dropbar()%}"
     else
-      vim.opt.winbar = ""
+      vim.o.winbar = ""
     end
   end, "Breadcrumbs")
 end)
