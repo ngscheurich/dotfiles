@@ -1,0 +1,17 @@
+image = "nvim-config:latest"
+cpus = 2
+memory = "4G"
+shell = "/bin/bash"
+
+[build]
+context = "."
+
+[network]
+policy = "public"
+
+[env]
+SHELL = "/bin/bash"
+USE_BUILTIN_RIPGREP = "0"
+
+[aliases]
+login = "exec -- /bin/bash -l"
