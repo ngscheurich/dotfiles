@@ -9,6 +9,9 @@
 --
 -- -----------------------------------------------------------------------------
 
+-- Cache compiled Lua modules
+vim.loader.enable()
+
 -- Enable experimental UI
 vim.opt.cmdheight = 0
 require("vim._core.ui2").enable({
