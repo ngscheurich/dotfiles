@@ -14,7 +14,7 @@ local setup = function()
 
   require("snacks").setup({
     bigfile = { enabled = true },
-    explorer = { enabled = true },
+    explorer = { enabled = true, replace_netrw = false },
     gitbrowse = { enabled = true },
     image = { enabled = true },
     indent = {
