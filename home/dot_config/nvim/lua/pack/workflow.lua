@@ -8,7 +8,7 @@ local later, now_if_args, on_filetype =
 -- ┃  Copy file references with line numbers                                  │
 -- ┖───────────────────────────────────────────────────────────────────────────┘
 later(function()
-  add({ "http://github.com/cajames/copy-reference.nvim" })
+  add({ "https://github.com/cajames/copy-reference.nvim" })
   require("copy-reference").setup()
 end)
 

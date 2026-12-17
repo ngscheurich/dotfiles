@@ -97,13 +97,10 @@ later(function()
   which_key.setup({ icons = { mappings = false } })
   which_key.add({
     { "<Leader>d", group = "Diagnostics" },
-    { "<Leader>f", group = "Find" },
     { "<Leader>g", group = "Git" },
-    { "<Leader>n", group = "Notes" },
     { "<Leader>p", group = "Pick" },
     { "<Leader>s", group = "Sessions" },
     { "<Leader>t", group = "Toggle" },
-    { "<LocalLeader>t", group = "test" },
   })
 end)
 
