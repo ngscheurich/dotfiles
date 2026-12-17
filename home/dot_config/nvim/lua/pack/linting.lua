@@ -10,4 +10,11 @@ Config.on_filetype("sh,sql", function()
     sh = { "shellcheck" },
     sql = { "sqlfluff" },
   }
+
+  Config.autocmd(
+    "BufWritePost",
+    "*",
+    function() require("lint").try_lint() end,
+    "Lint on save"
+  )
 end)
